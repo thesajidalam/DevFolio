@@ -34,16 +34,32 @@ function saveBookmarks(set: Set<string>): void {
 }
 
 const ghostBtn =
-  'inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#3b82f6]/40 hover:bg-white/[0.06] hover:text-white'
+  'inline-flex items-center gap-1.5 rounded-lg border border-[#3C3570] bg-[#0F0D22] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#C6F432] hover:text-white'
+
+const visitBtn =
+  'inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#C6F432] bg-[#C6F432] px-3 py-1.5 text-xs font-bold text-[#17142E] transition-colors hover:bg-[#E2FC80]'
+
+const avatarTones = [
+  'bg-[#7B5CFF] text-[#FFF3E0]',
+  'bg-[#C6F432] text-[#17142E]',
+  'bg-[#FF6B4A] text-[#17142E]',
+  'bg-[#FFF3E0] text-[#7B5CFF]',
+]
+
+function toneFor(name: string): string {
+  let h = 0
+  for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i)) % 4
+  return avatarTones[h]
+}
 
 export function Avatar({ p, size = 'md' }: { p: PortfolioWithScore; size?: 'sm' | 'md' | 'lg' }) {
-  const cls = size === 'lg' ? 'h-16 w-16 text-xl' : size === 'sm' ? 'h-8 w-8 text-xs' : 'h-11 w-11 text-sm'
+  const cls = size === 'lg' ? 'h-20 w-20 text-2xl' : size === 'sm' ? 'h-9 w-9 text-xs' : 'h-14 w-14 text-lg'
   if (p.avatarUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.avatarUrl} alt={p.name} className={cn(cls, 'rounded-full object-cover ring-1 ring-slate-800')} referrerPolicy="no-referrer" />
+    return <img src={p.avatarUrl} alt={p.name} className={cn(cls, 'rounded-2xl object-cover ring-2 ring-[#3C3570]')} referrerPolicy="no-referrer" />
   }
   return (
-    <div className={cn(cls, 'flex items-center justify-center rounded-full bg-[#3b82f6]/20 font-semibold text-[#d9e4f7] ring-1 ring-[#3b82f6]/30')}>
+    <div className={cn(cls, 'flex shrink-0 items-center justify-center rounded-2xl font-display font-extrabold', toneFor(p.name))}>
       {initials(p.name)}
     </div>
   )
@@ -82,8 +98,8 @@ function LikeButton({ p, likeCount = 0 }: { p: PortfolioWithScore; likeCount?: n
       className={cn(
         'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
         liked
-          ? 'border-[#3b82f6]/50 bg-[#3b82f6]/15 text-[#d9e4f7]'
-          : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-[#3b82f6]/40 hover:bg-white/[0.06] hover:text-white',
+          ? 'border-[#FF6B4A] bg-[#FF6B4A]/15 text-[#FF8566]'
+          : 'border-[#3C3570] bg-[#0F0D22] text-slate-300 hover:border-[#FF6B4A] hover:text-white',
       )}
     >
       <Heart
@@ -115,7 +131,7 @@ function ShareButton({ p }: { p: PortfolioWithScore }) {
         <Link2 className="h-3.5 w-3.5" aria-hidden />
       </button>
       {copied && (
-        <span className="absolute left-1/2 top-full z-20 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#10b981]/90 px-2 py-1 text-[10px] font-semibold text-white shadow-lg">
+        <span className="absolute left-1/2 top-full z-20 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#3DDC97] px-2 py-1 text-[10px] font-bold text-[#062A1B] shadow-lg">
           Copied!
         </span>
       )}
@@ -149,8 +165,8 @@ function BookmarkButton({ p }: { p: PortfolioWithScore }) {
       className={cn(
         'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
         saved
-          ? 'border-rose-500/50 bg-rose-500/15 text-rose-300'
-          : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-rose-500/40 hover:bg-white/[0.06] hover:text-white',
+          ? 'border-[#C6F432] bg-[#C6F432]/15 text-[#C6F432]'
+          : 'border-[#3C3570] bg-[#0F0D22] text-slate-300 hover:border-[#C6F432] hover:text-white',
       )}
     >
       <Bookmark aria-hidden className={cn('h-3.5 w-3.5 transition-transform duration-200', saved && 'fill-current')} />
@@ -162,7 +178,7 @@ export function PortfolioCard({ p, likeCount = 0, className }: { p: PortfolioWit
   return (
     <div
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101c2d] p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#3b82f6]/40 hover:bg-[#18283d]',
+        'sticker group relative flex flex-col overflow-hidden rounded-2xl p-4',
         className,
       )}
     >
@@ -171,12 +187,12 @@ export function PortfolioCard({ p, likeCount = 0, className }: { p: PortfolioWit
           <Avatar p={p} />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="truncate font-semibold text-[#f8fafc] group-hover:text-[#d9e4f7]">{p.name}</h3>
+              <h3 className="truncate font-display font-bold text-[#FFF3E0] group-hover:text-[#C6F432]">{p.name}</h3>
               {p.verified && (
-                <BadgeCheck aria-label="Verified" className="h-4 w-4 shrink-0 text-[#38bdf8]" />
+                <BadgeCheck aria-label="Verified" className="h-4 w-4 shrink-0 text-[#C6F432]" />
               )}
               {p.featured && (
-                <Star aria-label="Featured" className="h-3.5 w-3.5 fill-current text-amber-400" />
+                <Star aria-label="Featured" className="h-3.5 w-3.5 fill-current text-[#FFC53D]" />
               )}
             </div>
             <p className="truncate text-xs text-slate-500">{hostnameOf(p.portfolioUrl)}</p>
@@ -193,24 +209,24 @@ export function PortfolioCard({ p, likeCount = 0, className }: { p: PortfolioWit
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {(p.technologies ?? []).slice(0, 4).map((t) => (
-          <span key={t} className="rounded-md border border-white/[0.06] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-slate-300">
+          <span key={t} className="rounded-md border border-[#2D2856] bg-[#0F0D22] px-2 py-0.5 text-[11px] font-medium text-slate-300">
             {t}
           </span>
         ))}
         {(p.categories ?? []).slice(0, 2).map((c) => (
-          <span key={c} className="rounded-md border border-[#3b82f6]/25 bg-[#3b82f6]/10 px-2 py-0.5 text-[11px] font-medium text-[#d9e4f7]">
+          <span key={c} className="rounded-md border border-[#7B5CFF]/50 bg-[#7B5CFF]/15 px-2 py-0.5 text-[11px] font-medium text-[#C9BBFF]">
             {c}
           </span>
         ))}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-white/[0.06] pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-[#2D2856] pt-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
             <span className={cn('h-2 w-2 rounded-full', getHealthColor(p.health))} />
             {p.health === 'healthy' ? 'Healthy' : p.health === 'needs_attention' ? 'Attention' : p.health === 'down' ? 'Offline' : '—'}
           </span>
-          <span className="text-xs font-medium text-[#7dd3fc]">{p.experienceLevel}</span>
+          <span className="text-xs font-semibold text-[#FF8566]">{p.experienceLevel}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <LikeButton p={p} likeCount={likeCount} />
@@ -220,10 +236,7 @@ export function PortfolioCard({ p, likeCount = 0, className }: { p: PortfolioWit
             href={absoluteUrl(p.portfolioUrl)}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-              ghostBtn,
-              'inline-flex shrink-0 items-center gap-1 border-[#3b82f6]/30 bg-[#3b82f6]/10 text-[#d9e4f7] hover:border-[#3b82f6]/50 hover:bg-[#3b82f6]/20 hover:text-white',
-            )}
+            className={visitBtn}
           >
             Visit site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </a>
