@@ -3,26 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: #050a14;
-  --surface: #101c2d;
-  --foreground: #f8fafc;
+  --background: #0f0d22;
+  --surface: #1b1738;
+  --foreground: #fff3e0;
   color-scheme: dark;
-  /* Brand identity: premium blue */
-  --primary: #3b82f6;
-  --primary-soft: #60a5fa;
-  --primary-soft-2: #93c5fd;
-  /* Sky / info signals */
-  --blue: #38bdf8;
-  --blue-soft: #7dd3fc;
-  --accent: #60a5fa;
-  --accent-soft: #93c5fd;
-  /* Score / success accent */
-  --success: #10b981;
-  --emerald: #10b981;
-  --success-soft: #34d399;
-  /* Cool light typography */
-  --ink: #f8fafc;
-  --muted: #94a3b8;
+  /* Brand identity: signature violet */
+  --primary: #7b5cff;
+  --primary-soft: #9378ff;
+  --primary-soft-2: #c9bbff;
+  /* Info signals (violet family) */
+  --blue: #9378ff;
+  --blue-soft: #c9bbff;
+  /* Signature accent: lime */
+  --accent: #c6f432;
+  --accent-soft: #e2fc80;
+  /* Score / success accent: mint */
+  --success: #3ddc97;
+  --emerald: #3ddc97;
+  --success-soft: #7cebb8;
+  /* Warm cream typography */
+  --ink: #fff3e0;
+  --muted: #a59dbf;
 }
 
 * {
@@ -36,7 +37,7 @@ html {
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #08111f 0%, #050a14 34%, #050a14 100%);
+  background: #0f0d22;
   color: var(--foreground);
   font-family:
     var(--font-inter),
@@ -64,7 +65,7 @@ h4 {
     ui-sans-serif,
     system-ui,
     sans-serif;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 /* ---- theme native form controls (fixes white dropdowns) ----------------- */
@@ -75,36 +76,31 @@ textarea {
 }
 select option,
 select optgroup {
-  background-color: #101c2d;
-  color: #f8fafc;
+  background-color: #1b1738;
+  color: #fff3e0;
 }
 select option:disabled {
-  color: #64748b;
+  color: #5f5883;
 }
 
-/* ---- midnight-blue dimensional backdrop ---------------------------------- */
+/* ---- backdrop: one quiet violet corner + a dotted field ------------------- */
 @layer utilities {
   .bg-aurora {
-    background:
-      radial-gradient(1100px 420px circle at 50% -14%, rgb(59 130 246 / 0.16), transparent 62%),
-      radial-gradient(760px 300px circle at 92% -6%, rgb(56 189 248 / 0.06), transparent 55%),
-      radial-gradient(640px 280px circle at 6% 4%, rgb(59 130 246 / 0.05), transparent 55%);
+    background: radial-gradient(700px 360px at 85% -10%, rgb(123 92 255 / 0.18), transparent 70%);
   }
 
   .bg-grid {
-    background-image:
-      linear-gradient(rgb(148 163 184 / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(148 163 184 / 0.035) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(ellipse 82% 58% at 50% 0%, #000 25%, transparent 76%);
-    -webkit-mask-image: radial-gradient(ellipse 82% 58% at 50% 0%, #000 25%, transparent 76%);
+    background-image: radial-gradient(rgb(255 243 224 / 0.09) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
   }
 }
 
-/* ---- premium focus rings -------------------------------------------------- */
+/* ---- focus rings: lime, always visible ------------------------------------ */
 :focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px rgb(59 130 246 / 0.8) !important;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px #c6f432 !important;
   border-radius: 6px;
 }
 a:focus-visible,
@@ -112,38 +108,38 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px rgb(56 189 248 / 0.9) !important;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px #c6f432 !important;
 }
 
-/* ---- premium scrollbar -------------------------------------------------- */
+/* ---- scrollbar ------------------------------------------------------------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(59 130 246 / 0.55) #030810;
+  scrollbar-color: #3c3570 #0a0918;
 }
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #030810;
+  background: #0a0918;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgb(59 130 246 / 0.55), rgb(56 189 248 / 0.45));
+  background: #3c3570;
   border-radius: 999px;
-  border: 2px solid #030810;
+  border: 2px solid #0a0918;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgb(96 165 250 / 0.85), rgb(56 189 248 / 0.65));
+  background: #7b5cff;
 }
 ::-webkit-scrollbar-corner {
-  background: #030810;
+  background: #0a0918;
 }
 ::selection {
-  background: rgb(96 165 250 / 0.35);
-  color: #fff;
+  background: #c6f432;
+  color: #17142e;
 }
 
-/* ---- cinematic entrance animations --------------------------------------- */
+/* ---- entrance animations --------------------------------------------------- */
 @layer utilities {
   .animate-hero {
     animation: heroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -166,7 +162,7 @@ textarea:focus-visible {
   }
 }
 
-/* ---- scroll reveal -------------------------------------------------------- */
+/* ---- scroll reveal ---------------------------------------------------------- */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -178,31 +174,42 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
-/* ---- premium interactive surfaces ------------------------------------------ */
+/* ---- surfaces: solid ink cards, no blur --------------------------------------- */
 @layer utilities {
   .glass {
-    background: rgb(16 28 45 / 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgb(148 163 184 / 0.1);
+    background: #1b1738;
+    border: 1px solid #2d2856;
   }
   .glass-strong {
-    background: rgb(8 17 31 / 0.88);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgb(148 163 184 / 0.12);
+    background: #15122b;
+    border: 1px solid #3c3570;
+  }
+
+  /* sticker card: hard offset shadow that lifts on hover */
+  .sticker {
+    background: #1b1738;
+    border: 1px solid #3c3570;
+    box-shadow: 4px 4px 0 #0a0918;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .sticker:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #7b5cff;
+    border-color: #7b5cff;
   }
 }
 
-/* restrained premium-blue gradient for emphasized overflow text only */
+/* emphasized words: solid lime, no gradient */
 .text-gradient {
-  background: linear-gradient(92deg, #93c5fd 0%, #60a5fa 45%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: #c6f432;
+  -webkit-text-fill-color: #c6f432;
 }
 
-/* ---- button system (clear hierarchy) --------------------------------------- */
+/* ---- button system (flat, tactile, hard shadows) ------------------------------- */
 @layer components {
   .btn-primary {
     display: inline-flex;
@@ -210,23 +217,21 @@ textarea:focus-visible {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    color: #fff;
-    box-shadow: 0 8px 24px -8px rgb(37 99 235 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.12);
+    background: #c6f432;
+    color: #17142e !important;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 #7b5cff;
     transition:
-      background 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.15s ease,
-      filter 0.2s ease,
-      border-color 0.2s ease;
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
   }
   .btn-primary:hover {
-    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
-    box-shadow: 0 12px 28px -8px rgb(59 130 246 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.2);
-    filter: brightness(1.04);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #7b5cff;
   }
   .btn-primary:active {
-    transform: scale(0.98);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #7b5cff;
   }
 
   .btn-secondary {
@@ -235,9 +240,9 @@ textarea:focus-visible {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    background: rgb(16 28 45 / 0.65);
-    border: 1px solid #2b405a;
-    color: #cbd5e1;
+    background: #1b1738;
+    border: 1px solid #3c3570;
+    color: #fff3e0;
     transition:
       background 0.2s ease,
       border-color 0.2s ease,
@@ -245,8 +250,8 @@ textarea:focus-visible {
       transform 0.15s ease;
   }
   .btn-secondary:hover {
-    background: rgb(20 34 56 / 0.9);
-    border-color: rgb(59 130 246 / 0.55);
+    background: #221d45;
+    border-color: #7b5cff;
     color: #fff;
   }
   .btn-secondary:active {
@@ -259,20 +264,21 @@ textarea:focus-visible {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    background: #10b981;
-    color: #04251b;
-    box-shadow: 0 8px 20px -8px rgb(16 185 129 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18);
+    background: #3ddc97;
+    color: #062a1b !important;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 #178f5e;
     transition:
-      background 0.2s ease,
-      transform 0.15s ease,
-      box-shadow 0.2s ease;
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
   }
   .btn-success:hover {
-    background: #34d399;
-    box-shadow: 0 10px 24px -8px rgb(52 211 153 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #178f5e;
   }
   .btn-success:active {
-    transform: scale(0.98);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #178f5e;
   }
 
   .btn-danger {
@@ -281,20 +287,21 @@ textarea:focus-visible {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
-    color: #fff;
-    box-shadow: 0 8px 20px -8px rgb(220 38 38 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
+    background: #f2556b;
+    color: #17142e !important;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 #8f2335;
     transition:
-      background 0.2s ease,
-      transform 0.15s ease,
-      box-shadow 0.2s ease;
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
   }
   .btn-danger:hover {
-    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
-    box-shadow: 0 10px 24px -8px rgb(239 68 68 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.2);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #8f2335;
   }
   .btn-danger:active {
-    transform: scale(0.98);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #8f2335;
   }
 
   .btn-ghost {
@@ -304,8 +311,8 @@ textarea:focus-visible {
     gap: 0.5rem;
     border-radius: 0.75rem;
     background: transparent;
-    border: 1px solid rgb(148 163 184 / 0.22);
-    color: #94a3b8;
+    border: 1px solid #3c3570;
+    color: #a59dbf;
     transition:
       background 0.2s ease,
       border-color 0.2s ease,
@@ -313,31 +320,21 @@ textarea:focus-visible {
       transform 0.15s ease;
   }
   .btn-ghost:hover {
-    background: rgb(20 34 56 / 0.6);
-    border-color: rgb(96 165 250 / 0.4);
-    color: #f8fafc;
+    background: #1b1738;
+    border-color: #c6f432;
+    color: #fff3e0;
   }
   .btn-ghost:active {
     transform: scale(0.98);
   }
 }
 
-/* ---- shine sweep on buttons/cards ------------------------------------------ */
+/* ---- shine sweep: retired (class kept so existing markup stays valid) ---------- */
 .shine {
   position: relative;
-  overflow: hidden;
 }
 .shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.14) 50%, transparent 60%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-.shine:hover::after {
-  transform: translateX(120%);
+  display: none;
 }
 
 @keyframes floatSlow {
@@ -362,7 +359,7 @@ textarea:focus-visible {
   100% { background-position: 400px 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, rgb(20 34 56 / 0.55) 25%, rgb(34 51 74 / 0.75) 50%, rgb(20 34 56 / 0.55) 75%);
+  background: linear-gradient(90deg, #1b1738 25%, #2a2454 50%, #1b1738 75%);
   background-size: 800px 100%;
   animation: shimmer 1.6s linear infinite;
 }
