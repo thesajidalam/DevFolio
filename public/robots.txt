@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://thesajidalam.github.io/developer-portfolio/sitemap.xml
+Sitemap: https://gitdevfolio.vercel.app/sitemap.xml
