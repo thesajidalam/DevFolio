@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
-import { Inter, JetBrains_Mono, Sora } from 'next/font/google'
+import { Inter, JetBrains_Mono, Bricolage_Grotesque } from 'next/font/google'
 import { cn } from '@/lib/utils'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
@@ -14,7 +14,7 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-const sora = Sora({
+const sora = Bricolage_Grotesque({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sora',
@@ -41,18 +41,20 @@ export const metadata: Metadata = {
     title: 'DevFolio — Discover Developer Portfolios',
     description:
       'Explore and compare 1,900+ curated developer portfolios, ranked by a transparent six-dimension scoring model.',
+    images: [{ url: '/og.png', width: 1280, height: 640, alt: 'DevFolio' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'DevFolio — Discover Developer Portfolios',
     description:
       'Explore and compare 1,900+ curated developer portfolios, ranked by a transparent six-dimension scoring model.',
+    images: ['/og.png'],
   },
   robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050a14',
+  themeColor: '#0F0D22',
   width: 'device-width',
   initialScale: 1,
 }
@@ -60,7 +62,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={cn(inter.variable, sora.variable, jetbrains.variable)}>
-      <body className="min-h-screen bg-[#050a14] text-[#f8fafc] antialiased">
+      <body className="min-h-screen bg-[#0F0D22] text-[#FFF3E0] antialiased">
         <SearchShortcut />
         <Suspense fallback={null}>
           <SearchScrollRestore />
