@@ -23,11 +23,9 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#08111f]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#2D2856] bg-[#0F0D22]/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="DevFolio home" className="transition-opacity hover:opacity-85">
-          <Logo />
-        </Link>
+        <Logo />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {links.map((l) => (
@@ -37,8 +35,8 @@ export function Navbar() {
               className={cn(
                 'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
                 isActive(l.href)
-                  ? 'bg-[#3b82f6]/15 text-[#d9e4f7]'
-                  : 'text-slate-400 hover:bg-white/[0.05] hover:text-white',
+                  ? 'bg-[#7B5CFF] text-white'
+                  : 'text-slate-300 hover:bg-[#1B1738] hover:text-white',
               )}
             >
               {l.label}
@@ -49,16 +47,16 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/?focus=search"
-            className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-slate-300 transition-colors hover:border-[#3b82f6]/50 hover:text-white md:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-[#3C3570] bg-[#1B1738] px-3 py-1.5 text-sm text-slate-300 transition-colors hover:border-[#C6F432] hover:text-white md:inline-flex"
             aria-label="Search portfolios"
           >
             <Search className="h-3.5 w-3.5 text-slate-500" aria-hidden />
             <span>Search</span>
-            <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[10px] text-slate-400">/</kbd>
+            <kbd className="rounded border border-[#3C3570] bg-[#0F0D22] px-1.5 font-mono text-[10px] text-slate-400">/</kbd>
           </Link>
           <Link
             href="/submit"
-            className="btn-primary hidden rounded-full px-4 py-2 text-sm font-semibold text-white md:inline-flex"
+            className="btn-primary hidden rounded-full px-4 py-2 text-sm font-bold md:inline-flex"
           >
             Add yours
           </Link>
@@ -67,7 +65,7 @@ export function Navbar() {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 transition-colors hover:text-white md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#3C3570] bg-[#1B1738] text-slate-300 transition-colors hover:text-white md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -75,7 +73,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/[0.06] bg-[#030810]/95 px-4 pb-4 pt-2 md:hidden">
+        <div className="border-t border-[#2D2856] bg-[#0A0918] px-4 pb-4 pt-2 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {links.map((l) => (
               <Link
@@ -84,7 +82,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className={cn(
                   'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive(l.href) ? 'bg-[#3b82f6]/15 text-[#d9e4f7]' : 'text-slate-300 hover:bg-white/[0.05] hover:text-white',
+                  isActive(l.href) ? 'bg-[#7B5CFF] text-white' : 'text-slate-300 hover:bg-[#1B1738] hover:text-white',
                 )}
               >
                 {l.label}
@@ -93,7 +91,7 @@ export function Navbar() {
             <Link
               href="/?focus=search"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
+              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-[#1B1738] hover:text-white"
             >
               <Search className="h-4 w-4 text-slate-500" aria-hidden />
               Search portfolios
@@ -101,14 +99,14 @@ export function Navbar() {
             <Link
               href="/api/v1/stats"
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-[#1B1738] hover:text-white"
             >
               Public API
             </Link>
             <Link
               href="/submit"
               onClick={() => setOpen(false)}
-              className="btn-primary mt-2 rounded-full px-4 py-2.5 text-center text-sm font-semibold text-white"
+              className="btn-primary mt-2 rounded-full px-4 py-2.5 text-center text-sm font-bold"
             >
               Add yours
             </Link>
