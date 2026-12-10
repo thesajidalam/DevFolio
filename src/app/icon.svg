@@ -1,12 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3e8bff"/>
-      <stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <rect width="64" height="64" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="24" font-weight="700" fill="#ffffff">&lt;/&gt;</text>
-  <circle cx="49" cy="15" r="5" fill="#F2B84B" stroke="#05070c" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 252" fill="none">
+  <rect x="10" y="12" width="240" height="240" rx="56" fill="#7B5CFF"/>
+  <rect width="240" height="240" rx="56" fill="#0F0D22"/>
+  <rect x="28" y="28" width="88" height="88" rx="20" fill="#FFF3E0"/>
+  <circle cx="72" cy="66" r="30" fill="#7B5CFF"/><circle cx="72" cy="56" r="10" fill="#FFF3E0"/>
+  <path d="M52 88Q52 72 72 72Q92 72 92 88A30 30 0 0 1 52 88Z" fill="#FFF3E0"/>
+  <rect x="124" y="28" width="88" height="88" rx="20" fill="#7B5CFF"/>
+  <circle cx="168" cy="66" r="30" fill="#C6F432"/><circle cx="168" cy="56" r="10" fill="#7B5CFF"/>
+  <path d="M148 88Q148 72 168 72Q188 72 188 88A30 30 0 0 1 148 88Z" fill="#7B5CFF"/>
+  <rect x="28" y="124" width="88" height="88" rx="20" fill="#FF6B4A"/>
+  <circle cx="72" cy="162" r="30" fill="#FFF3E0"/><circle cx="72" cy="152" r="10" fill="#FF6B4A"/>
+  <path d="M52 184Q52 168 72 168Q92 168 92 184A30 30 0 0 1 52 184Z" fill="#FF6B4A"/>
+  <rect x="124" y="124" width="88" height="88" rx="20" fill="#C6F432"/>
+  <circle cx="168" cy="162" r="30" fill="#17142E"/><circle cx="168" cy="152" r="10" fill="#C6F432"/>
+  <path d="M148 184Q148 168 168 168Q188 168 188 184A30 30 0 0 1 148 184Z" fill="#C6F432"/>
+  <circle cx="120" cy="120" r="21" fill="#FFF3E0" stroke="#0F0D22" stroke-width="6"/>
+  <g stroke="#17142E" stroke-width="3">
+    <rect x="108" y="120" width="16" height="8" rx="4" transform="rotate(-45 116 124)"/>
+    <rect x="116" y="112" width="16" height="8" rx="4" transform="rotate(-45 124 116)"/>
+  </g>
 </svg>

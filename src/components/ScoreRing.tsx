@@ -1,9 +1,9 @@
 function ringColor(score: number): string {
-  if (score >= 90) return '#34d399'
-  if (score >= 75) return '#10b981'
-  if (score >= 60) return '#f59e0b'
-  if (score >= 40) return '#f97316'
-  return '#ef4444'
+  if (score >= 90) return '#5EE6A8'
+  if (score >= 75) return '#3DDC97'
+  if (score >= 60) return '#FFB224'
+  if (score >= 40) return '#FF6B4A'
+  return '#F2556B'
 }
 
 export function ScoreRing({ score, size = 64, label }: { score: number; size?: number; label?: string }) {

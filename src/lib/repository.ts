@@ -887,3 +887,21 @@ export async function getAnalytics(): Promise<SiteAnalytics> {
     recentPortfolios: [],
   }
 }
+
+export async function fetchApprovedSlugPage(
+  offset: number,
+  limit = 1000,
+): Promise<{ slug: string; updatedAt: string }[]> {
+  const client = getAdminClient()
+  const { data, error } = await client
+    .from('portfolios')
+    .select('slug,updated_at')
+    .eq('status', 'approved')
+    .order('id')
+    .range(offset, offset + limit - 1)
+  if (error) throw new Error(error.message)
+  return ((data as unknown as { slug: string; updated_at: string }[]) ?? []).map((r) => ({
+    slug: r.slug,
+    updatedAt: String(r.updated_at),
+  }))
+}

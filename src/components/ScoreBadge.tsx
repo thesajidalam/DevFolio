@@ -21,16 +21,16 @@ export function ScoreBadge({ score, className }: { score: number; className?: st
 }
 
 const BAR_COLORS: Record<string, string> = {
-  'bg-red-400/10': '#ef4444',
-  'bg-orange-400/10': '#f97316',
-  'bg-amber-400/10': '#f59e0b',
-  'bg-green-500/10': '#10b981',
-  'bg-emerald-400/10': '#34d399',
+  'bg-red-400/10': '#F2556B',
+  'bg-orange-400/10': '#FF6B4A',
+  'bg-amber-400/10': '#FFB224',
+  'bg-green-500/10': '#3DDC97',
+  'bg-emerald-400/10': '#5EE6A8',
 }
 
 export function ScoreBar({ label, value, color }: { label: string; value: number; color?: string }) {
   const c = color ?? getScoreColor(value)
-  const fill = BAR_COLORS[getScoreBg(value) as string] ?? '#7dd3fc'
+  const fill = BAR_COLORS[getScoreBg(value) as string] ?? '#C6F432'
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-xs">
