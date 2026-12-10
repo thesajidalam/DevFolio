@@ -9,7 +9,7 @@
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://gitdevfolio.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-16a34a?style=for-the-badge)](CONTRIBUTING.md)
-[![Stars](https://img.shields.io/github/stars/thesajidalam/developer-portfolio?style=for-the-badge&color=f59e0b)](https://github.com/thesajidalam/developer-portfolio)
+[![Stars](https://img.shields.io/github/stars/thesajidalam/DevFolio?style=for-the-badge&color=f59e0b)](https://github.com/thesajidalam/DevFolio)
 
 </div>
 
@@ -162,8 +162,8 @@ Runtime       Node.js 18+                     Package       npm
 
 ```bash
 # Clone the repo
-git clone https://github.com/thesajidalam/developer-portfolio.git
-cd developer-portfolio
+git clone https://github.com/thesajidalam/DevFolio.git
+cd DevFolio
 
 # Install dependencies
 npm install
@@ -336,7 +336,7 @@ Open a Pull Request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
 |---|---|
 | **[Submit a Portfolio](https://gitdevfolio.vercel.app/submit)** | Share your portfolio with the community |
 | **[Report a Broken Link](https://gitdevfolio.vercel.app/report)** | Help us keep the directory accurate |
-| **[Request a Feature](https://github.com/thesajidalam/developer-portfolio/issues/new)** | Suggest something new |
+| **[Request a Feature](https://github.com/thesajidalam/DevFolio/issues/new)** | Suggest something new |
 | **[Contributing Guide](CONTRIBUTING.md)** | How to contribute code |
 | **[Security Policy](SECURITY.md)** | Report vulnerabilities |
 

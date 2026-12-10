@@ -119,16 +119,16 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 design and content.
               </p>
 
-              <div className="animate-hero delay-3 mt-8 flex flex-wrap items-center gap-3">
-                <Link
+              <div className="animate-hero delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
                   href="#gallery"
-                  className="btn-primary rounded-xl px-6 py-3 text-sm font-bold"
+                  className="btn-primary w-full rounded-xl px-6 py-3 text-sm font-bold sm:w-auto"
                 >
                   Browse the gallery
-                </Link>
+                </a>
                 <Link
                   href="/rankings"
-                  className="group inline-flex items-center gap-2 rounded-xl border border-[#3C3570] bg-[#1B1738] px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-[#C6F432] hover:text-white"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#3C3570] bg-[#1B1738] px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-[#C6F432] hover:text-white sm:w-auto"
                 >
                   View rankings
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -407,7 +407,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 </button>
                 <Link
                   href="/"
-                  className="h-11 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-[#7B5CFF]/50 hover:text-white"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-4 text-sm font-medium text-slate-300 transition-colors hover:border-[#7B5CFF]/50 hover:text-white"
                 >
                   Reset
                 </Link>
