@@ -23,7 +23,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 
   const overall = p.score?.overallScore ?? 0
   const color =
-    overall >= 90 ? '#10b981' : overall >= 75 ? '#34d399' : overall >= 60 ? '#f59e0b' : overall >= 40 ? '#f97316' : '#ef4444'
+    overall >= 90 ? '#3DDC97' : overall >= 75 ? '#5EE6A8' : overall >= 60 ? '#FFB224' : overall >= 40 ? '#FF6B4A' : '#F2556B'
   const votes = await voteCount(p.id).catch(() => 0)
   const host = hostnameOf(p.portfolioUrl)
 
@@ -37,24 +37,22 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     body{background:transparent;height:100vh;width:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
     .card{
       position:relative;width:300px;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;
-      background:linear-gradient(135deg,rgba(17,24,38,0.94) 0%,rgba(10,14,23,0.94) 100%);
+      background:#1B1738;
       border-radius:16px;text-decoration:none;overflow:hidden;
-      box-shadow:inset 0 0 0 1px rgba(125,211,252,0.16),0 8px 24px rgba(0,0,0,0.45),0 0 24px rgba(62,139,255,0.10);
+      box-shadow:inset 0 0 0 1px #3C3570,4px 4px 0 #7B5CFF;transition:transform .12s ease,box-shadow .12s ease;
     }
-    .card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(62,139,255,0.85),rgba(34,211,238,0.7),transparent)}
-    .card::after{content:"";position:absolute;top:-26px;left:-26px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(62,139,255,0.16),transparent 65%);pointer-events:none}
-    .tile{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#3b82f6 0%,#38bdf8 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;font-size:12px;font-weight:800;letter-spacing:-1px;box-shadow:0 3px 10px rgba(62,139,255,0.35)}
+    .tile{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#C6F432;display:flex;align-items:center;justify-content:center;color:#17142E;font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;font-size:12px;font-weight:800;letter-spacing:-1px}
     .mid{flex:1 1 auto;min-width:0}
-    .name{font-size:13px;font-weight:650;color:#f8fafc;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .host{font-size:10px;color:#8e9bb3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .bar{height:3px;border-radius:99px;background:rgba(151,166,192,0.22);margin-top:5px;overflow:hidden}
-    .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#38bdf8)}
+    .name{font-size:13px;font-weight:650;color:#FFF3E0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .host{font-size:10px;color:#A59DBF;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bar{height:3px;border-radius:99px;background:#0F0D22;margin-top:5px;overflow:hidden}
+    .fill{height:100%;border-radius:99px;background:#C6F432}
     .score{flex:0 0 auto;font-size:20px;font-weight:800;line-height:1;letter-spacing:-0.5px;min-width:38px;text-align:right}
-    .brand{flex:0 0 auto;margin-left:2px;font-size:13px;font-weight:800;color:#7dd3fc;letter-spacing:-0.2px}
+    .brand{flex:0 0 auto;margin-left:2px;font-size:13px;font-weight:800;color:#C6F432;letter-spacing:-0.2px}
     .grow{transition:transform .18s ease,box-shadow .18s ease}
     a.card:hover .tile{transform:scale(1.06)}
     a.card:hover .score{transform:translateX(-1px)}
-    a.card:hover{box-shadow:inset 0 0 0 1px rgba(125,211,252,0.3),0 10px 28px rgba(0,0,0,0.5),0 0 30px rgba(62,139,255,0.18)}
+    a.card:hover{transform:translate(-1px,-1px);box-shadow:inset 0 0 0 1px #7B5CFF,5px 5px 0 #7B5CFF}
   </style>
 </head>
 <body>

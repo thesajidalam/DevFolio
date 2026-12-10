@@ -23,25 +23,25 @@ const SORT_TABS = [
 
 const MEDAL_STYLES: Record<number, { ring: string; badge: string; label: string; icon: ReactNode; glow: string }> = {
   1: {
-    ring: 'border-[#f59e0b]/50 bg-[#f59e0b]/5',
-    badge: 'bg-[#f59e0b]/15 text-[#f59e0b]',
+    ring: 'border-[#FFB224]/50 bg-[#FFB224]/5',
+    badge: 'bg-[#FFB224]/15 text-[#FFB224]',
     label: 'Gold',
-    icon: <Trophy className="h-8 w-8 text-[#f59e0b]" aria-hidden />,
-    glow: 'shadow-[#f59e0b]/20',
+    icon: <Trophy className="h-8 w-8 text-[#FFB224]" aria-hidden />,
+    glow: 'hover:shadow-[4px_4px_0_#FFB224]',
   },
   2: {
     ring: 'border-slate-300/40 bg-slate-300/5',
     badge: 'bg-slate-300/15 text-slate-200',
     label: 'Silver',
     icon: <Medal className="h-8 w-8 text-slate-300" aria-hidden />,
-    glow: 'shadow-slate-300/15',
+    glow: 'hover:shadow-[4px_4px_0_#BDB5D4]',
   },
   3: {
-    ring: 'border-[#f97316]/50 bg-[#f97316]/5',
-    badge: 'bg-[#f97316]/15 text-[#f97316]',
+    ring: 'border-[#FF6B4A]/50 bg-[#FF6B4A]/5',
+    badge: 'bg-[#FF6B4A]/15 text-[#FF6B4A]',
     label: 'Bronze',
-    icon: <Award className="h-8 w-8 text-[#f97316]" aria-hidden />,
-    glow: 'shadow-[#f97316]/15',
+    icon: <Award className="h-8 w-8 text-[#FF6B4A]" aria-hidden />,
+    glow: 'hover:shadow-[4px_4px_0_#FF6B4A]',
   },
 }
 
@@ -75,7 +75,7 @@ export default async function RankingsPage({
       <div className="bg-aurora pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <div className="animate-hero mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-[#f8fafc]">Rankings</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-[#FFF3E0]">Rankings</h1>
           <p className="mt-2 text-slate-400">
             {result.meta.total.toLocaleString()} portfolios, ranked and sorted.
           </p>
@@ -91,8 +91,8 @@ export default async function RankingsPage({
                   className={cn(
                     'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                     isActive
-                      ? 'border-[#3b82f6]/60 bg-[#3b82f6]/15 text-[#d9e4f7]'
-                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-[#3b82f6]/40 hover:bg-white/[0.05] hover:text-white',
+                      ? 'border-[#7B5CFF]/60 bg-[#7B5CFF]/15 text-[#FFF3E0]'
+                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-[#7B5CFF]/40 hover:bg-white/[0.05] hover:text-white',
                   )}
                 >
                   {tab.label}
@@ -111,7 +111,7 @@ export default async function RankingsPage({
                 key={p.id}
                 href={`/p/${p.slug}`}
                 className={cn(
-                  'group relative flex flex-col items-center rounded-2xl border p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl',
+                  'group relative flex flex-col items-center rounded-2xl border p-6 text-center transition-all duration-300 hover:-translate-y-1',
                   medal?.ring,
                   medal?.glow,
                 )}
@@ -121,7 +121,7 @@ export default async function RankingsPage({
                   {medal?.label}
                 </span>
                 <Avatar p={p} size="lg" />
-                <h3 className="mt-3 truncate font-semibold text-white group-hover:text-[#7dd3fc]">{p.name}</h3>
+                <h3 className="mt-3 truncate font-semibold text-white group-hover:text-[#C6F432]">{p.name}</h3>
                 <span className="mt-0.5 block truncate text-xs text-slate-500">{hostnameOf(p.portfolioUrl)}</span>
                 <div className="mt-3">
                   <ScoreRing score={p.score?.overallScore ?? 0} size={72} label="overall" />
@@ -135,20 +135,18 @@ export default async function RankingsPage({
           })}
 
           {potd && (
-            <div className="rounded-2xl bg-gradient-to-br from-[#38bdf8]/45 via-white/10 to-[#3b82f6]/45 p-[1.5px]">
-              <div className="relative flex h-full flex-col items-center overflow-hidden rounded-2xl bg-[#050a14]/95 p-6 text-center transition-all duration-300 hover:-translate-y-1">
-                <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#38bdf8]/15 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-[#3b82f6]/20 blur-3xl" />
+            <div className="rounded-2xl bg-[#C6F432] p-[1.5px]">
+              <div className="relative flex h-full flex-col items-center overflow-hidden rounded-2xl bg-[#0F0D22]/95 p-6 text-center transition-all duration-300 hover:-translate-y-1">
 
-                <span className="relative inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#7dd3fc]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] animate-pulse-glow" />
+                <span className="relative inline-flex items-center gap-1.5 rounded-full border border-[#C6F432]/40 bg-[#C6F432]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#C6F432]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C6F432]" />
                   Portfolio of the Day
                 </span>
 
                 <div className="relative mt-3">
                   <Avatar p={potd} size="lg" />
                 </div>
-                <h3 className="relative mt-3 w-full truncate font-semibold text-white group-hover:text-[#7dd3fc]">{potd.name}</h3>
+                <h3 className="relative mt-3 w-full truncate font-semibold text-white group-hover:text-[#C6F432]">{potd.name}</h3>
                 <span className="relative mt-0.5 block w-full truncate text-xs text-slate-500">{hostnameOf(potd.portfolioUrl)}</span>
 
                 <div className="relative mt-3">
@@ -165,7 +163,7 @@ export default async function RankingsPage({
 
                 <Link
                   href={`/p/${potd.slug}`}
-                  className="shine relative mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#3b82f6] px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-[#60a5fa]"
+                  className="shine relative mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#7B5CFF] px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-[#9378FF]"
                 >
                   View the report
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -175,7 +173,7 @@ export default async function RankingsPage({
           )}
         </div>
 
-        <div className="animate-hero rounded-2xl border border-white/[0.08] bg-[#101c2d]/70">
+        <div className="animate-hero rounded-2xl border border-white/[0.08] bg-[#1B1738]/70">
           <div className="w-full overflow-x-auto">
             <table className="w-full table-fixed">
               <thead>
@@ -198,7 +196,7 @@ export default async function RankingsPage({
                         <Link href={`/p/${p.slug}`} className="flex items-center gap-3">
                           <Avatar p={p} size="sm" />
                           <div className="min-w-0 max-w-full">
-                            <span className="block truncate font-medium text-white hover:text-[#7dd3fc]">{p.name}</span>
+                            <span className="block truncate font-medium text-white hover:text-[#C6F432]">{p.name}</span>
                             <span className="block truncate text-xs text-slate-500">{hostnameOf(p.portfolioUrl)}</span>
                           </div>
                         </Link>
@@ -241,7 +239,7 @@ export default async function RankingsPage({
               <Link
                 href={`/rankings?sort=${sortParam}&page=${page - 1}`}
                 scroll={false}
-                className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:border-[#3b82f6]/50 hover:text-white"
+                className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:border-[#7B5CFF]/50 hover:text-white"
               >
                 ← Previous
               </Link>
@@ -254,7 +252,7 @@ export default async function RankingsPage({
               <Link
                 href={`/rankings?sort=${sortParam}&page=${page + 1}`}
                 scroll={false}
-                className="shine rounded-lg bg-[#3b82f6] px-4 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-[#60a5fa]"
+                className="shine rounded-lg bg-[#7B5CFF] px-4 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-[#9378FF]"
               >
                 Next →
               </Link>
